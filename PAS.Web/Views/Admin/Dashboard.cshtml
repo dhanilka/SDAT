@@ -1,0 +1,86 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<section class="page-head single">
+    <div>
+        <h1>Allocation Oversight</h1>
+        <p>Monitor matched projects and manage research areas.</p>
+    </div>
+</section>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <section class="panel table-panel h-100">
+            <h2 class="panel-title">Matched Projects</h2>
+
+            @if (!Model.Matches.Any())
+            {
+                <p class="text-muted mb-0">No matches yet.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table app-table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Research Area</th>
+                                <th>Student</th>
+                                <th>Supervisor</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var match in Model.Matches)
+                        {
+                            <tr>
+                                <td>@match.Title</td>
+                                <td>@match.ResearchArea</td>
+                                <td>@match.StudentName<br /><small class="text-muted">@match.StudentEmail</small></td>
+                                <td>@match.SupervisorName<br /><small class="text-muted">@match.SupervisorEmail</small></td>
+                                <td class="text-end">
+                                    <a asp-action="Reassign" asp-route-id="@match.Id" class="btn btn-sm btn-outline-dark">Reassign</a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    </div>
+
+    <div class="col-lg-4">
+        <section class="panel h-100">
+            <h2 class="panel-title">Research Areas</h2>
+
+            <form asp-action="AddResearchArea" method="post" class="mb-3">
+                <div class="input-group">
+                    <input name="name" class="form-control" placeholder="Add new area" />
+                    <button class="btn btn-dark" type="submit">Add</button>
+                </div>
+            </form>
+
+            @if (!Model.ResearchAreas.Any())
+            {
+                <p class="text-muted mb-0">No research areas defined.</p>
+            }
+            else
+            {
+                <ul class="list-group list-group-clean">
+                    @foreach (var area in Model.ResearchAreas)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>@area.Name</span>
+                            <form asp-action="DeleteResearchArea" asp-route-id="@area.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this area?');">Delete</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </div>
+</div>

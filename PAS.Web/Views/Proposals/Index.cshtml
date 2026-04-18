@@ -1,0 +1,74 @@
+@model IReadOnlyCollection<ProposalListItemViewModel>
+@{
+    ViewData["Title"] = "My Proposals";
+}
+
+<section class="page-head">
+    <div>
+        <h1>My Proposals</h1>
+        <p>Track status and manage submissions before they are matched.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-dark">New Proposal</a>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h3>No proposals yet</h3>
+        <p>Create your first project proposal to start the matching process.</p>
+    </div>
+}
+else
+{
+    <div class="panel table-panel">
+        <div class="table-responsive">
+            <table class="table app-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Research Area</th>
+                        <th>Status</th>
+                        <th>Matched Supervisor</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.Title</strong><br />
+                            <small class="text-muted">@item.TechnicalStack</small>
+                        </td>
+                        <td>@item.ResearchArea</td>
+                        <td><span class="status-chip">@item.Status</span></td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(item.SupervisorName))
+                            {
+                                <span>@item.SupervisorName</span><br />
+                                <small class="text-muted">@item.SupervisorEmail</small>
+                            }
+                            else
+                            {
+                                <span class="text-muted">-</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (item.CanEdit)
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark me-1">Edit</a>
+                            }
+                            @if (item.CanWithdraw)
+                            {
+                                <form asp-action="Withdraw" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Withdraw this proposal?');">Withdraw</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

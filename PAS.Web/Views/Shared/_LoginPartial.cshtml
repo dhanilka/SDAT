@@ -1,0 +1,23 @@
+@using Microsoft.AspNetCore.Identity
+@using PAS.Web.Models
+@inject SignInManager<ApplicationUser> SignInManager
+
+<ul class="navbar-nav auth-nav ms-lg-3">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li class="nav-item user-pill">
+        <span class="nav-link">@User.Identity?.Name</span>
+    </li>
+    <li class="nav-item">
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button type="submit" class="btn btn-sm btn-outline-dark">Logout</button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="btn btn-sm btn-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
+    </li>
+}
+</ul>

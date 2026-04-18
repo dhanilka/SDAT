@@ -1,0 +1,67 @@
+@model IReadOnlyCollection<ProposalListItemViewModel>
+@{
+    ViewData["Title"] = "Blind Review";
+}
+
+<section class="page-head single">
+    <div>
+        <h1>Blind Review Dashboard</h1>
+        <p>Student identity remains hidden until you confirm a match.</p>
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h3>No pending proposals</h3>
+        <p>There are no proposals currently available in your expertise areas.</p>
+    </div>
+}
+else
+{
+    <div class="panel table-panel">
+        <div class="table-responsive">
+            <table class="table app-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Abstract</th>
+                        <th>Tech Stack</th>
+                        <th>Research Area</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Abstract</td>
+                        <td>@item.TechnicalStack</td>
+                        <td>@item.ResearchArea</td>
+                        <td class="text-end">
+                            @if (item.CanExpressInterest)
+                            {
+                                <form asp-action="ExpressInterest" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-dark me-1">Express Interest</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary me-1">Interest Sent</span>
+                            }
+
+                            @if (item.CanConfirmMatch)
+                            {
+                                <form asp-action="ConfirmMatch" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-dark" onclick="return confirm('Confirm match and reveal identities?');">Confirm Match</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

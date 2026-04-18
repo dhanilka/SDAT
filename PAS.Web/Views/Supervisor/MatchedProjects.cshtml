@@ -1,0 +1,47 @@
+@model IReadOnlyCollection<ProposalListItemViewModel>
+@{
+    ViewData["Title"] = "Matched Projects";
+}
+
+<section class="page-head single">
+    <div>
+        <h1>My Matched Projects</h1>
+        <p>Identity reveal is completed for these assignments.</p>
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <h3>No matched projects yet</h3>
+        <p>Confirmed matches will appear here.</p>
+    </div>
+}
+else
+{
+    <div class="panel table-panel">
+        <div class="table-responsive">
+            <table class="table app-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Research Area</th>
+                        <th>Student</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.ResearchArea</td>
+                        <td>@item.StudentName</td>
+                        <td>@item.StudentEmail</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

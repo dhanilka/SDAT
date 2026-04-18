@@ -1,0 +1,31 @@
+@model ExpertiseEditViewModel
+@{
+    ViewData["Title"] = "Manage Expertise";
+}
+
+<section class="page-head single">
+    <div>
+        <h1>Manage Expertise Tags</h1>
+        <p>Select research areas used to filter your blind review queue.</p>
+    </div>
+</section>
+
+<section class="panel form-panel">
+    <form asp-action="ManageExpertise" method="post">
+        <div class="row g-2 mb-4">
+            @for (var i = 0; i < Model.Areas.Count; i++)
+            {
+                <div class="col-md-4">
+                    <label class="expertise-item">
+                        <input asp-for="Areas[i].Selected" class="form-check-input" />
+                        <span>@Model.Areas[i].Name</span>
+                    </label>
+                    <input asp-for="Areas[i].Id" type="hidden" />
+                    <input asp-for="Areas[i].Name" type="hidden" />
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-dark">Save Expertise</button>
+    </form>
+</section>

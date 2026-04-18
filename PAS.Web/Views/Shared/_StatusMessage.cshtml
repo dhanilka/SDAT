@@ -1,0 +1,8 @@
+@{
+    var statusMessage = TempData["StatusMessage"]?.ToString();
+}
+
+@if (!string.IsNullOrWhiteSpace(statusMessage))
+{
+    <div class="status-toast" role="status">@statusMessage</div>
+}

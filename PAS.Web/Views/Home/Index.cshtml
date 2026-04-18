@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Overview";
+}
+
+<section class="hero-shell mb-4">
+    <div class="hero-content">
+        <p class="eyebrow">Software Development Tools and Practices</p>
+        <h1>Project Approval System</h1>
+        <p class="hero-subtitle">
+            Blind matching workflow for student project proposals and supervisor allocation.
+        </p>
+
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <div class="hero-note">Signed in as <strong>@User.Identity!.Name</strong></div>
+        }
+        else
+        {
+            <div class="hero-note">Sign in to access your role-based dashboard.</div>
+        }
+    </div>
+</section>
+
+<section class="row g-3">
+    <div class="col-md-4">
+        <article class="feature-card h-100">
+            <h3>Student</h3>
+            <p>Create, update, and withdraw proposals until they are matched.</p>
+            <a asp-controller="Proposals" asp-action="Index" class="btn btn-dark">Open Student View</a>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="feature-card h-100">
+            <h3>Supervisor</h3>
+            <p>Review proposals anonymously, express interest, and confirm matches.</p>
+            <a asp-controller="Supervisor" asp-action="Dashboard" class="btn btn-dark">Open Supervisor View</a>
+        </article>
+    </div>
+
+    <div class="col-md-4">
+        <article class="feature-card h-100">
+            <h3>Admin</h3>
+            <p>Track allocations, manage research areas, and create user accounts.</p>
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-dark">Open Admin View</a>
+        </article>
+    </div>
+</section>
